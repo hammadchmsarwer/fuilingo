@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f8f2">
+    <meta name="description" content="A cozy winter learning nook for languages, biology, mathematics and chess.">
+    <title>Fuilingo — Learn, explore, grow</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="auth-config.js" defer></script>
+    <script src="auth.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main id="auth-gate" class="auth-gate">
+      <div class="auth-top">
+        <a class="brand" href="#" aria-label="Fuilingo">
+          <span class="brand-mark" aria-hidden="true">❄</span>
+          <span>Fuilingo</span>
+        </a>
+        <label class="language-picker auth-language-picker">
+          <span aria-hidden="true">🌐</span>
+          <select id="auth-language" aria-label="Website language">
+            <option value="en">English</option>
+            <option value="ca">Català</option>
+            <option value="es">Castellano</option>
+          </select>
+        </label>
+      </div>
+      <div class="auth-card">
+        <span class="auth-bird" aria-hidden="true">🐦</span>
+        <p class="eyebrow" data-i18n="authEyebrow">WELCOME TO THE NEST</p>
+        <h1 data-i18n="authTitle">A little space<br>to <span class="highlight">grow.</span></h1>
+        <p class="auth-intro" data-i18n="authIntro">Create a free account or sign in to start your winter learning adventure.</p>
+        <form id="auth-form">
+          <label id="auth-email-label" for="auth-email" data-i18n="emailLabel">Email address</label>
+          <input id="auth-email" name="email" type="email" autocomplete="email" maxlength="254" required data-i18n-placeholder="emailPlaceholder" placeholder="you@example.com">
+          <label id="auth-password-label" for="auth-password" data-i18n="passwordLabel">Password</label>
+          <input id="auth-password" name="password" type="password" autocomplete="current-password" minlength="8" required data-i18n-placeholder="passwordPlaceholder" placeholder="At least 8 characters">
+          <button id="auth-submit" class="button button-dark auth-submit" type="submit" data-i18n="signIn">Sign in</button>
+        </form>
+        <button id="auth-mode-toggle" class="auth-text-button" type="button"></button>
+        <button id="auth-reset" class="auth-text-button auth-reset" type="button" data-i18n="forgotPassword">Forgot your password?</button>
+        <p id="auth-status" class="auth-status" role="status" aria-live="polite"></p>
+        <p class="auth-free-note"><span aria-hidden="true">❄</span> <span data-i18n="authFree">Free to use. No paid plan needed.</span></p>
+      </div>
+    </main>
+
+    <div id="app-shell" hidden>
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="Fuilingo home">
+        <span class="brand-mark" aria-hidden="true">❄</span>
+        <span>Fuilingo</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#learn" data-i18n="navLearn">Learn</a>
+        <a href="#track" data-i18n="navTrack">Progress</a>
+        <a href="#about" data-i18n="navAbout">Our story</a>
+      </nav>
+      <label class="language-picker">
+        <span class="sr-only" data-i18n="chooseLanguage">Choose language</span>
+        <span aria-hidden="true">🌐</span>
+        <select id="site-language" aria-label="Website language">
+          <option value="en">English</option>
+          <option value="ca">Català</option>
+          <option value="es">Castellano</option>
+        </select>
+      </label>
+      <div class="account-tools">
+        <span id="account-email" class="account-email"></span>
+        <button id="sign-out" class="sign-out-button" type="button" data-i18n="signOut">Sign out</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="hero-copy">
+          <p class="eyebrow" data-i18n="heroEyebrow">A LITTLE WINTER MAGIC FOR BIG IDEAS</p>
+          <h1 data-i18n="heroTitle">Curious minds<br>take <span class="highlight">flight.</span></h1>
+          <p class="hero-description" data-i18n="heroDescription">Learn languages, discover life, solve number puzzles and make clever moves — all in one cozy place.</p>
+          <a class="button button-dark" href="#learn"><span data-i18n="startLearning">Start exploring</span><span aria-hidden="true"> ↗</span></a>
+          <div class="hero-note"><span class="avatar-stack" aria-hidden="true"><i>🐦</i><i>🧣</i><i>♟️</i></span><span data-i18n="heroNote">Made for bright, curious learners</span></div>
+        </div>
+        <div class="hero-art" aria-label="A little bird in a snowy winter landscape" role="img">
+          <div class="sun"></div><span class="snow snow-one">✳</span><span class="snow snow-two">✳</span><span class="snow snow-three">·</span>
+          <div class="hill hill-back"></div><div class="hill hill-front"></div>
+          <div class="pine pine-one"><i></i><i></i><i></i><b></b></div>
+          <div class="pine pine-two"><i></i><i></i><i></i><b></b></div>
+          <div class="bird"><span class="bird-wing"></span><span class="bird-eye"></span><span class="bird-beak"></span><span class="bird-scarf"></span></div>
+          <span class="art-caption" data-i18n="artCaption">A warm place to wonder</span>
+        </div>
+        <div class="hero-bottom">
+          <span><span class="tiny-spark">✳</span> <span data-i18n="heroFooter">Four subjects. Three languages. One curious you.</span></span>
+          <a href="#learn" data-i18n="exploreSubjects">EXPLORE SUBJECTS ↓</a>
+        </div>
+      </section>
+
+      <section class="learning-section section-wrap" id="learn">
+        <div class="section-heading">
+          <div><p class="eyebrow" data-i18n="learningEyebrow">YOUR WINTER LEARNING TRAIL</p><h2 data-i18n="learningTitle">Pick a path. <span>Follow your curiosity.</span></h2></div>
+          <p data-i18n="learningIntro">Small lessons, bright ideas, and plenty of room to learn at your own pace.</p>
+        </div>
+        <div class="subject-grid" id="subject-grid"></div>
+      </section>
+
+      <section class="tracker-section" id="track">
+        <div class="section-wrap tracker-layout">
+          <div class="tracker-copy">
+            <p class="eyebrow" data-i18n="trackerEyebrow">EVERY LITTLE STEP COUNTS</p>
+            <h2 data-i18n="trackerTitle">Look how far<br>you've <span>flown.</span></h2>
+            <p data-i18n="trackerIntro">Mark a lesson complete as you go. Your progress stays on this device, so you can pick up where you left off.</p>
+            <a href="#downloads" class="text-link"><span data-i18n="downloadSheets">Get the student trackers</span> <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="progress-panel">
+            <div class="progress-panel-top"><span data-i18n="yourTrail">YOUR LEARNING TRAIL</span><span class="season-tag"><span>❄</span> <span data-i18n="winterTerm">WINTER TERM</span></span></div>
+            <div id="progress-summary" class="progress-summary"></div>
+            <p class="privacy-note"><span aria-hidden="true">🔒</span> <span data-i18n="privacyNote">Your progress is saved only in this browser.</span></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="downloads-section section-wrap" id="downloads">
+        <div class="section-heading">
+          <div><p class="eyebrow" data-i18n="downloadsEyebrow">A LITTLE HELP FOR TEACHERS & FAMILIES</p><h2 data-i18n="downloadsTitle">Progress, <span>on paper.</span></h2></div>
+          <p data-i18n="downloadsIntro">Download a simple student tracker for each subject. Open the CSV files in Excel, Google Sheets, or Numbers.</p>
+        </div>
+        <div class="download-grid" id="download-grid"></div>
+      </section>
+
+      <section class="about-section" id="about">
+        <div class="section-wrap about-layout">
+          <div class="about-stamp" aria-hidden="true"><span>✳</span><small>LEARN<br>WITH<br>WONDER</small></div>
+          <div class="about-copy">
+            <p class="eyebrow" data-i18n="aboutEyebrow">A NOTE FROM OUR NEST</p>
+            <h2 data-i18n="aboutTitle">Why we made <span>Winterwing.</span></h2>
+            <p data-i18n="aboutText">We believe learning should feel like opening the window on a snowy morning: full of possibility. Winterwing brings languages, biology, maths and chess together around one playful winter theme, so learners can explore, practise and feel proud of every small step.</p>
+            <p class="about-signoff" data-i18n="aboutSignoff">Made with care for curious minds, everywhere. <span>— The Winterwing team</span></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="feedback-section section-wrap" id="feedback">
+        <div class="feedback-copy">
+          <p class="eyebrow" data-i18n="feedbackEyebrow">HELP OUR NEST GROW</p>
+          <h2 data-i18n="feedbackTitle">A thought to <span>share?</span></h2>
+          <p data-i18n="feedbackIntro">Tell us what you enjoyed or what would make learning here even better.</p>
+        </div>
+        <form id="feedback-form" class="feedback-form">
+          <label for="feedback-name" data-i18n="nameLabel">Your name <span>(optional)</span></label>
+          <input id="feedback-name" name="name" autocomplete="name" maxlength="80" data-i18n-placeholder="namePlaceholder" placeholder="How should we call you?">
+          <label for="feedback-message" data-i18n="messageLabel">Your feedback</label>
+          <textarea id="feedback-message" name="message" rows="3" maxlength="1000" required data-i18n-placeholder="messagePlaceholder" placeholder="I liked… / It would be great if…"></textarea>
+          <div class="form-footer"><span data-i18n="feedbackPrivacy">Saved privately in this browser.</span><button type="submit" class="button button-dark"><span data-i18n="sendFeedback">Share feedback</span><span aria-hidden="true"> ↗</span></button></div>
+          <p id="feedback-status" class="feedback-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="#home"><span class="brand-mark" aria-hidden="true">❄</span><span>Fuilingo</span></a>
+      <span data-i18n="footerLine">Keep wondering. Keep growing.</span>
+      <a href="#home" data-i18n="backToTop">BACK TO TOP ↑</a>
+    </footer>
+    </div>
+  </body>
+</html>
